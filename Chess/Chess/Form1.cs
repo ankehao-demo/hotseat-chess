@@ -14,6 +14,11 @@ namespace Chess // This application uses the Control.Draggable package from nuge
     {
         //Create and iniitalize an object of the ChessClock class, so that we can use the chess clock feature
         ChessClock clock = new ChessClock();
+        
+        private bool isDragging = false;
+        private Point dragStartPoint;
+        private PictureBox draggedPictureBox;
+        
         public Form1()
         {
             InitializeComponent();
@@ -39,6 +44,40 @@ namespace Chess // This application uses the Control.Draggable package from nuge
         private void Form1_Load(object sender, EventArgs e)
         {
                         
+        }
+
+        private void PictureBox_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                isDragging = true;
+                draggedPictureBox = sender as PictureBox;
+                dragStartPoint = e.Location;
+                if (draggedPictureBox != null)
+                {
+                    draggedPictureBox.BringToFront();
+                }
+            }
+        }
+
+        private void PictureBox_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (isDragging && draggedPictureBox != null)
+            {
+                Point newLocation = draggedPictureBox.Location;
+                newLocation.X += e.X - dragStartPoint.X;
+                newLocation.Y += e.Y - dragStartPoint.Y;
+                draggedPictureBox.Location = newLocation;
+            }
+        }
+
+        private void PictureBox_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                isDragging = false;
+                draggedPictureBox = null;
+            }
         }
 
         // Click this button to end Player 1's turn
@@ -100,39 +139,102 @@ namespace Chess // This application uses the Control.Draggable package from nuge
                 clock.player2_minutes = 15;
                 clock.player2_seconds = 0;
 
-                //Make all pieces on the form draggable 
-                ControlExtension.Draggable(pictureBox2, true);
-                ControlExtension.Draggable(pictureBox3, true);
-                ControlExtension.Draggable(pictureBox4, true);
-                ControlExtension.Draggable(pictureBox5, true);
-                ControlExtension.Draggable(pictureBox6, true);
-                ControlExtension.Draggable(pictureBox7, true);
-                ControlExtension.Draggable(pictureBox8, true);
-                ControlExtension.Draggable(pictureBox9, true);
-                ControlExtension.Draggable(pictureBox10, true);
-                ControlExtension.Draggable(pictureBox11, true);
-                ControlExtension.Draggable(pictureBox12, true);
-                ControlExtension.Draggable(pictureBox13, true);
-                ControlExtension.Draggable(pictureBox14, true);
-                ControlExtension.Draggable(pictureBox15, true);
-                ControlExtension.Draggable(pictureBox16, true);
-                ControlExtension.Draggable(pictureBox17, true);
-                ControlExtension.Draggable(pictureBox18, true);
-                ControlExtension.Draggable(pictureBox19, true);
-                ControlExtension.Draggable(pictureBox20, true);
-                ControlExtension.Draggable(pictureBox21, true);
-                ControlExtension.Draggable(pictureBox22, true);
-                ControlExtension.Draggable(pictureBox23, true);
-                ControlExtension.Draggable(pictureBox24, true);
-                ControlExtension.Draggable(pictureBox25, true);
-                ControlExtension.Draggable(pictureBox26, true);
-                ControlExtension.Draggable(pictureBox27, true);
-                ControlExtension.Draggable(pictureBox28, true);
-                ControlExtension.Draggable(pictureBox29, true);
-                ControlExtension.Draggable(pictureBox30, true);
-                ControlExtension.Draggable(pictureBox31, true);
-                ControlExtension.Draggable(pictureBox32, true);
-                ControlExtension.Draggable(pictureBox33, true);
+                pictureBox2.MouseDown += PictureBox_MouseDown;
+                pictureBox2.MouseMove += PictureBox_MouseMove;
+                pictureBox2.MouseUp += PictureBox_MouseUp;
+                pictureBox3.MouseDown += PictureBox_MouseDown;
+                pictureBox3.MouseMove += PictureBox_MouseMove;
+                pictureBox3.MouseUp += PictureBox_MouseUp;
+                pictureBox4.MouseDown += PictureBox_MouseDown;
+                pictureBox4.MouseMove += PictureBox_MouseMove;
+                pictureBox4.MouseUp += PictureBox_MouseUp;
+                pictureBox5.MouseDown += PictureBox_MouseDown;
+                pictureBox5.MouseMove += PictureBox_MouseMove;
+                pictureBox5.MouseUp += PictureBox_MouseUp;
+                pictureBox6.MouseDown += PictureBox_MouseDown;
+                pictureBox6.MouseMove += PictureBox_MouseMove;
+                pictureBox6.MouseUp += PictureBox_MouseUp;
+                pictureBox7.MouseDown += PictureBox_MouseDown;
+                pictureBox7.MouseMove += PictureBox_MouseMove;
+                pictureBox7.MouseUp += PictureBox_MouseUp;
+                pictureBox8.MouseDown += PictureBox_MouseDown;
+                pictureBox8.MouseMove += PictureBox_MouseMove;
+                pictureBox8.MouseUp += PictureBox_MouseUp;
+                pictureBox9.MouseDown += PictureBox_MouseDown;
+                pictureBox9.MouseMove += PictureBox_MouseMove;
+                pictureBox9.MouseUp += PictureBox_MouseUp;
+                pictureBox10.MouseDown += PictureBox_MouseDown;
+                pictureBox10.MouseMove += PictureBox_MouseMove;
+                pictureBox10.MouseUp += PictureBox_MouseUp;
+                pictureBox11.MouseDown += PictureBox_MouseDown;
+                pictureBox11.MouseMove += PictureBox_MouseMove;
+                pictureBox11.MouseUp += PictureBox_MouseUp;
+                pictureBox12.MouseDown += PictureBox_MouseDown;
+                pictureBox12.MouseMove += PictureBox_MouseMove;
+                pictureBox12.MouseUp += PictureBox_MouseUp;
+                pictureBox13.MouseDown += PictureBox_MouseDown;
+                pictureBox13.MouseMove += PictureBox_MouseMove;
+                pictureBox13.MouseUp += PictureBox_MouseUp;
+                pictureBox14.MouseDown += PictureBox_MouseDown;
+                pictureBox14.MouseMove += PictureBox_MouseMove;
+                pictureBox14.MouseUp += PictureBox_MouseUp;
+                pictureBox15.MouseDown += PictureBox_MouseDown;
+                pictureBox15.MouseMove += PictureBox_MouseMove;
+                pictureBox15.MouseUp += PictureBox_MouseUp;
+                pictureBox16.MouseDown += PictureBox_MouseDown;
+                pictureBox16.MouseMove += PictureBox_MouseMove;
+                pictureBox16.MouseUp += PictureBox_MouseUp;
+                pictureBox17.MouseDown += PictureBox_MouseDown;
+                pictureBox17.MouseMove += PictureBox_MouseMove;
+                pictureBox17.MouseUp += PictureBox_MouseUp;
+                pictureBox18.MouseDown += PictureBox_MouseDown;
+                pictureBox18.MouseMove += PictureBox_MouseMove;
+                pictureBox18.MouseUp += PictureBox_MouseUp;
+                pictureBox19.MouseDown += PictureBox_MouseDown;
+                pictureBox19.MouseMove += PictureBox_MouseMove;
+                pictureBox19.MouseUp += PictureBox_MouseUp;
+                pictureBox20.MouseDown += PictureBox_MouseDown;
+                pictureBox20.MouseMove += PictureBox_MouseMove;
+                pictureBox20.MouseUp += PictureBox_MouseUp;
+                pictureBox21.MouseDown += PictureBox_MouseDown;
+                pictureBox21.MouseMove += PictureBox_MouseMove;
+                pictureBox21.MouseUp += PictureBox_MouseUp;
+                pictureBox22.MouseDown += PictureBox_MouseDown;
+                pictureBox22.MouseMove += PictureBox_MouseMove;
+                pictureBox22.MouseUp += PictureBox_MouseUp;
+                pictureBox23.MouseDown += PictureBox_MouseDown;
+                pictureBox23.MouseMove += PictureBox_MouseMove;
+                pictureBox23.MouseUp += PictureBox_MouseUp;
+                pictureBox24.MouseDown += PictureBox_MouseDown;
+                pictureBox24.MouseMove += PictureBox_MouseMove;
+                pictureBox24.MouseUp += PictureBox_MouseUp;
+                pictureBox25.MouseDown += PictureBox_MouseDown;
+                pictureBox25.MouseMove += PictureBox_MouseMove;
+                pictureBox25.MouseUp += PictureBox_MouseUp;
+                pictureBox26.MouseDown += PictureBox_MouseDown;
+                pictureBox26.MouseMove += PictureBox_MouseMove;
+                pictureBox26.MouseUp += PictureBox_MouseUp;
+                pictureBox27.MouseDown += PictureBox_MouseDown;
+                pictureBox27.MouseMove += PictureBox_MouseMove;
+                pictureBox27.MouseUp += PictureBox_MouseUp;
+                pictureBox28.MouseDown += PictureBox_MouseDown;
+                pictureBox28.MouseMove += PictureBox_MouseMove;
+                pictureBox28.MouseUp += PictureBox_MouseUp;
+                pictureBox29.MouseDown += PictureBox_MouseDown;
+                pictureBox29.MouseMove += PictureBox_MouseMove;
+                pictureBox29.MouseUp += PictureBox_MouseUp;
+                pictureBox30.MouseDown += PictureBox_MouseDown;
+                pictureBox30.MouseMove += PictureBox_MouseMove;
+                pictureBox30.MouseUp += PictureBox_MouseUp;
+                pictureBox31.MouseDown += PictureBox_MouseDown;
+                pictureBox31.MouseMove += PictureBox_MouseMove;
+                pictureBox31.MouseUp += PictureBox_MouseUp;
+                pictureBox32.MouseDown += PictureBox_MouseDown;
+                pictureBox32.MouseMove += PictureBox_MouseMove;
+                pictureBox32.MouseUp += PictureBox_MouseUp;
+                pictureBox33.MouseDown += PictureBox_MouseDown;
+                pictureBox33.MouseMove += PictureBox_MouseMove;
+                pictureBox33.MouseUp += PictureBox_MouseUp;
             }
             else // If at least 1 player hasn't entered their name, display a message saying that the game can't start because of it
             {
