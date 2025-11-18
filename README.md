@@ -1,6 +1,8 @@
 # hotseat-chess
 A hotseat chess game for 2 players.
 
+This is a test change to verify the workflow.
+
 # Requirements
 • Windows 7 SP1 or newer
 
