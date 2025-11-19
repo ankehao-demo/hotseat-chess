@@ -8,12 +8,17 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Chess // This application uses the Control.Draggable package from nuget.org.
+namespace Chess
 {
     public partial class Form1 : Form
     {
         //Create and iniitalize an object of the ChessClock class, so that we can use the chess clock feature
         ChessClock clock = new ChessClock();
+        
+        private bool isDragging = false;
+        private Point dragStartPoint;
+        private PictureBox draggedPictureBox = null;
+        
         public Form1()
         {
             InitializeComponent();
@@ -100,39 +105,38 @@ namespace Chess // This application uses the Control.Draggable package from nuge
                 clock.player2_minutes = 15;
                 clock.player2_seconds = 0;
 
-                //Make all pieces on the form draggable 
-                ControlExtension.Draggable(pictureBox2, true);
-                ControlExtension.Draggable(pictureBox3, true);
-                ControlExtension.Draggable(pictureBox4, true);
-                ControlExtension.Draggable(pictureBox5, true);
-                ControlExtension.Draggable(pictureBox6, true);
-                ControlExtension.Draggable(pictureBox7, true);
-                ControlExtension.Draggable(pictureBox8, true);
-                ControlExtension.Draggable(pictureBox9, true);
-                ControlExtension.Draggable(pictureBox10, true);
-                ControlExtension.Draggable(pictureBox11, true);
-                ControlExtension.Draggable(pictureBox12, true);
-                ControlExtension.Draggable(pictureBox13, true);
-                ControlExtension.Draggable(pictureBox14, true);
-                ControlExtension.Draggable(pictureBox15, true);
-                ControlExtension.Draggable(pictureBox16, true);
-                ControlExtension.Draggable(pictureBox17, true);
-                ControlExtension.Draggable(pictureBox18, true);
-                ControlExtension.Draggable(pictureBox19, true);
-                ControlExtension.Draggable(pictureBox20, true);
-                ControlExtension.Draggable(pictureBox21, true);
-                ControlExtension.Draggable(pictureBox22, true);
-                ControlExtension.Draggable(pictureBox23, true);
-                ControlExtension.Draggable(pictureBox24, true);
-                ControlExtension.Draggable(pictureBox25, true);
-                ControlExtension.Draggable(pictureBox26, true);
-                ControlExtension.Draggable(pictureBox27, true);
-                ControlExtension.Draggable(pictureBox28, true);
-                ControlExtension.Draggable(pictureBox29, true);
-                ControlExtension.Draggable(pictureBox30, true);
-                ControlExtension.Draggable(pictureBox31, true);
-                ControlExtension.Draggable(pictureBox32, true);
-                ControlExtension.Draggable(pictureBox33, true);
+                MakePieceDraggable(pictureBox2);
+                MakePieceDraggable(pictureBox3);
+                MakePieceDraggable(pictureBox4);
+                MakePieceDraggable(pictureBox5);
+                MakePieceDraggable(pictureBox6);
+                MakePieceDraggable(pictureBox7);
+                MakePieceDraggable(pictureBox8);
+                MakePieceDraggable(pictureBox9);
+                MakePieceDraggable(pictureBox10);
+                MakePieceDraggable(pictureBox11);
+                MakePieceDraggable(pictureBox12);
+                MakePieceDraggable(pictureBox13);
+                MakePieceDraggable(pictureBox14);
+                MakePieceDraggable(pictureBox15);
+                MakePieceDraggable(pictureBox16);
+                MakePieceDraggable(pictureBox17);
+                MakePieceDraggable(pictureBox18);
+                MakePieceDraggable(pictureBox19);
+                MakePieceDraggable(pictureBox20);
+                MakePieceDraggable(pictureBox21);
+                MakePieceDraggable(pictureBox22);
+                MakePieceDraggable(pictureBox23);
+                MakePieceDraggable(pictureBox24);
+                MakePieceDraggable(pictureBox25);
+                MakePieceDraggable(pictureBox26);
+                MakePieceDraggable(pictureBox27);
+                MakePieceDraggable(pictureBox28);
+                MakePieceDraggable(pictureBox29);
+                MakePieceDraggable(pictureBox30);
+                MakePieceDraggable(pictureBox31);
+                MakePieceDraggable(pictureBox32);
+                MakePieceDraggable(pictureBox33);
             }
             else // If at least 1 player hasn't entered their name, display a message saying that the game can't start because of it
             {
@@ -196,6 +200,47 @@ namespace Chess // This application uses the Control.Draggable package from nuge
                 timer1.Enabled = false;
                 timer2.Enabled = false;
                 clock.player2_time_lose();
+            }
+        }
+
+        private void MakePieceDraggable(PictureBox pictureBox)
+        {
+            pictureBox.MouseDown += PictureBox_MouseDown;
+            pictureBox.MouseMove += PictureBox_MouseMove;
+            pictureBox.MouseUp += PictureBox_MouseUp;
+        }
+
+        private void PictureBox_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                isDragging = true;
+                draggedPictureBox = sender as PictureBox;
+                dragStartPoint = e.Location;
+                if (draggedPictureBox != null)
+                {
+                    draggedPictureBox.BringToFront();
+                }
+            }
+        }
+
+        private void PictureBox_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (isDragging && draggedPictureBox != null)
+            {
+                Point newLocation = draggedPictureBox.Location;
+                newLocation.X += e.X - dragStartPoint.X;
+                newLocation.Y += e.Y - dragStartPoint.Y;
+                draggedPictureBox.Location = newLocation;
+            }
+        }
+
+        private void PictureBox_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                isDragging = false;
+                draggedPictureBox = null;
             }
         }
     }
